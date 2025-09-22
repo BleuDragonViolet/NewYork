@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - New York</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init("n_jsSCx2ErpDeLUZ7");
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="dropdown">
+                    <a href="#">Savoir plus</a>
+                    <ul class="submenu">
+                        <li><a href="histoire.html">Histoire</a></li>
+                        <li><a href="architecture.html">Architecture</a></li>
+                        <li><a href="culture.html">Culture</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Contactez-nous</h1>
+        <p>
+            Une question, un avis ou une suggestion ? Remplissez le formulaire ci-dessous,
+            nous vous répondrons dès que possible.
+        </p>
+    </section>
+
+    <section class="content">
+        <h2>Formulaire de contact</h2>
+        <form class="contact-form" id="contact-form">
+            <label for="name">Nom :</label>
+            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" placeholder="Votre email" required>
+
+            <label for="message">Message :</label>
+            <textarea id="message" name="message" rows="6" placeholder="Votre message" required></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+        <p id="status-message"></p>
+    </section>
+
+    <footer>
+        <p>© Evan Barreiros</p>
+    </footer>
+
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_pp46sst", "template_skq5hgc", this)
+                .then(function() {
+                    document.getElementById("status-message").innerText = "✅ Message envoyé avec succès !";
+                    document.getElementById("status-message").style.color = "lightgreen";
+                    e.target.reset();
+                }, function(error) {
+                    document.getElementById("status-message").innerText = "❌ Une erreur est survenue : " + error.text;
+                    document.getElementById("status-message").style.color = "red";
+                });
+        });
+    </script>
+</body>
+</html>
